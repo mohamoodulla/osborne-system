@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halcyon Orbital</title>
+<meta name="claude:search" content="A one-page website concept for Halcyon Orbital, a fictional AI platform that digitizes the engineering of satellite missions. Black, white and grey bands with a signal-orange accent, a chrome satellite hero video, an endless 3D image tunnel that speeds up with scrolling, pinned scroll stories, a sliding headline, a how-it-works stepper, interactive team portraits, partners, news and events. An Osborne Systems style deep-tech landing page built with GSAP and Lenis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500&family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#000;--wh:#fff;--gr:#f0f0f0;--g2:#e4e4e4;--mid:#7a7a7a;--ac:#ff5a1f;--line:rgba(255,255,255,.16);--f:"Host Grotesk",Arial,sans-serif;--lcd:"DotGothic16",monospace;--ex:cubic-bezier(.16,1,.3,1);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bk);color:var(--wh);font:400 16px/1.5 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0;font-weight:400}
+::selection{background:var(--ac);color:#000}
+.lcd{font-family:var(--lcd);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.w{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.mask{overflow:hidden;display:block}
+.sl{padding-bottom:.08em;margin-bottom:-.08em}
+
+body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-5%)}75%{transform:translate(-2%,-2%)}}
+
+#cur{position:fixed;left:0;top:0;z-index:95;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ac);display:grid;place-items:center;transition:width .5s var(--ex),height .5s var(--ex),margin .5s var(--ex),background .3s}
+#cur span{font:500 11px var(--f);text-transform:uppercase;color:#000;opacity:0;transition:opacity .3s}
+#cur.big{width:84px;height:84px;margin:-42px 0 0 -42px}#cur.big span{opacity:1}
+#cur.link{width:36px;height:36px;margin:-18px 0 0 -18px;background:rgba(255,90,31,.35)}
+@media(hover:none){#cur{display:none}}
+
+#ld{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;overflow:hidden}
+#ld .b{display:flex;align-items:center;gap:14px;font-size:22px;letter-spacing:-.02em}
+#ld .b>*>*{display:block}
+#ld .n{position:absolute;right:clamp(16px,3vw,40px);bottom:20px;font-family:var(--lcd);font-size:clamp(48px,8vw,110px);line-height:1;color:var(--ac)}
+#ld .bar{position:absolute;left:0;bottom:0;height:2px;background:var(--ac);width:100%;transform:scaleX(0);transform-origin:left}
+
+header{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:flex-start;padding:18px clamp(16px,3vw,40px);pointer-events:none}
+header>*{pointer-events:auto}
+.logo{width:46px;height:46px;color:#fff;transition:color .4s}
+header.dk .logo{color:#000}
+.pill{display:flex;align-items:center;gap:6px;padding:5px;border-radius:6px;background:rgba(36,36,36,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background .4s}
+header.dk .pill{background:rgba(210,210,210,.75)}
+.pill .lcd{padding:0 14px;color:#cfcfcf;display:flex;gap:16px;transition:color .4s}
+header.dk .pill .lcd{color:#333}
+.pill .tick{width:28px;height:2px;background:#888;align-self:center;margin-left:8px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 14px;border-radius:4px;background:var(--ac);color:#000;font:500 13px var(--f);text-transform:uppercase;letter-spacing:.02em;border:0;cursor:pointer;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .6s var(--ex);z-index:-1}
+.btn:hover::before{transform:none}
+.btn.k{background:#000;color:#fff}.btn.k:hover{color:#000}
+.btn .t{display:block;overflow:hidden;height:1.2em;line-height:1.2}
+.btn .t i{display:block;font-style:normal;transition:transform .6s var(--ex)}
+.btn:hover .t i{transform:translateY(-100%)}
+.sq{width:34px;padding:0;justify-content:center}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+#hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#000}
+#hero .vis{position:absolute;inset:0;will-change:transform}
+#hero video,#hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hero .vis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.2) 45%,rgba(0,0,0,.65)),rgba(0,0,0,.15)}
+.hc{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);padding:120px clamp(16px,3vw,40px) 28px}
+.hc .brand{font-size:17px;letter-spacing:-.03em;border-top:1px solid var(--line);padding-top:10px;align-self:start;margin-top:4px;overflow:hidden}
+.hc h1{font-size:clamp(38px,5.4vw,96px);line-height:.95;letter-spacing:-.03em}
+.hc h1 .r{text-align:right}.hc h1>span{display:block;white-space:nowrap}
+.hc h1 .wd{display:inline-block}
+.hfoot{grid-column:1/-1;align-self:end;display:flex;justify-content:space-between;align-items:end;gap:24px}
+.hfoot p{max-width:300px;font-size:13px;line-height:1.4;color:#ddd}
+.sd{overflow:hidden}.sd span{display:block;color:#bbb}
+.rect{position:absolute;left:clamp(16px,3vw,40px);bottom:120px;width:2px;height:120px;background:var(--ac);z-index:2;transform-origin:bottom}
+
+.gallery{position:relative;min-height:100vh;background:#fff;color:#8a8a8a;display:flex;align-items:center;justify-content:center;text-align:center;overflow:clip}
+.c-gallery{position:absolute;inset:0 0 auto;height:100vh;display:block}
+.c-gallery-wrapper{position:absolute;inset:0;transform-style:preserve-3d}
+.c-gallery-item{position:absolute;left:0;top:0;width:20vw;aspect-ratio:16/9;will-change:transform}
+.c-gallery-item img{width:100%;height:100%;object-fit:cover;opacity:0}
+.gallery h2{position:relative;z-index:2000;font-size:clamp(30px,4vw,60px);letter-spacing:-.035em;line-height:1;pointer-events:none}
+.gallery h2 b{font-weight:400;color:#000}
+.gallery .lcd{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:#999;z-index:2000;white-space:nowrap}
+
+.c-steps{position:relative}
+.c-steps-inner{position:sticky;top:0;height:100svh;overflow:hidden}
+.c-steps-item{position:absolute;inset:0}
+
+#about{background:#000}
+#about .c-steps-inner{background:radial-gradient(110% 80% at 50% 0%,#1d1d1d,#000 65%)}
+.ab-head{position:absolute;left:0;right:0;top:46%;padding:0 clamp(16px,3vw,40px)}
+.prog{display:flex;gap:8px}
+.prog span{flex:1;height:1px;background:var(--line);position:relative}
+.prog i{position:absolute;inset:0;background:var(--ac)}
+.ab-row{margin-top:16px}
+.ab-row .lcd{color:#888}
+#about .aboutstep{inset:auto;position:absolute;top:calc(46% + 33px);right:clamp(16px,3vw,40px);width:calc(50% - 32px)}
+.aboutstep .title{font-size:clamp(24px,3vw,44px);line-height:1.1;letter-spacing:-.025em}
+
+#prod{background:var(--g2);color:#000;position:relative;overflow:hidden}
+#prod .img{height:100svh;display:grid;place-items:center;position:relative}
+#prod .img img{width:min(84%,1100px);will-change:transform;-webkit-mask-image:radial-gradient(ellipse 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50%,#000 62%,transparent 100%)}
+#prod .hot{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 0 rgba(255,90,31,.5);animation:pulse 2s infinite;cursor:pointer;border:0;padding:0}
+#prod .hot::after{content:attr(data-l);position:absolute;left:22px;top:50%;transform:translateY(-50%);white-space:nowrap;font:13px var(--lcd);text-transform:uppercase;background:#000;color:#fff;padding:4px 8px;opacity:0;transition:opacity .3s,transform .5s var(--ex);pointer-events:none}
+#prod .hot:hover::after,#prod .hot:focus-visible::after{opacity:1;transform:translate(4px,-50%)}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(255,90,31,0)}100%{box-shadow:0 0 0 0 rgba(255,90,31,0)}}
+#prod .cap{text-align:center;padding:0 0 18vh}
+#prod h2{font-size:clamp(28px,3vw,48px);line-height:1.05;letter-spacing:-.03em;color:#888}
+#prod h2 b{font-weight:400;color:#000}
+.tabs{display:inline-flex;margin-top:28px;border:1px solid #cfcfcf;border-radius:6px;background:#fff;padding:3px;position:relative}
+.tabs .pillbg{position:absolute;top:3px;bottom:3px;left:0;width:0;background:var(--g2);border-radius:4px;z-index:0}
+.tabs button{all:unset;position:relative;z-index:1;cursor:pointer;padding:10px 26px;font-size:14px;color:#999;border-radius:4px;transition:color .3s}
+.tabs button[aria-selected=true]{color:#000}
+.tabs button:focus-visible{outline:2px solid var(--ac)}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#cfcfcf;margin:40px auto 0;max-width:900px;border:1px solid #cfcfcf;text-align:left}
+.spec div{background:var(--g2);padding:16px}
+.spec .lcd{color:#888;font-size:12px}
+.spec b{display:block;font-weight:400;font-size:26px;letter-spacing:-.02em;margin-top:6px;min-height:1.2em}
+.note{color:#777;font-size:13px}
+
+#ind{background:#000}
+#ind .c-steps-inner{background:#000}
+.slide .title{position:absolute;top:50%;left:0;margin-top:-.55em;white-space:nowrap;font-size:clamp(96px,16vw,260px);letter-spacing:-.05em;line-height:1.1;color:#fff}
+.slide .title>div{display:inline-block!important;margin-right:.22em}
+.rv .bars{position:absolute;inset:0;overflow:hidden}
+.rv .bar{position:absolute;left:-10%;right:-10%;top:0;height:100%;border-radius:50% 50% 0 0/24% 24% 0 0;transform-origin:50% 100%}
+.rv .bar:nth-child(1){background:#3a1406}.rv .bar:nth-child(2){background:#8a2c0a}.rv .bar:nth-child(3){background:#ff5a1f}.rv .bar:nth-child(4){background:#ffb08a}.rv .bar:nth-child(5){background:#ffe7d9}
+.rv .inner{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#000;padding:0 16px}
+.rv .title{font-size:clamp(30px,4.4vw,68px);letter-spacing:-.035em;line-height:1.02;max-width:15ch}
+.rv .sub{position:absolute;bottom:40px;left:0;right:0;text-align:center;color:#555}
+
+#how{background:var(--gr);color:#000}
+#how .c-steps-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:70px}
+.viz{background:var(--g2);margin:0 0 20px clamp(16px,3vw,40px);position:relative;overflow:hidden}
+.viz canvas{position:absolute;inset:0;width:100%;height:100%}
+.viz .lcd{position:absolute;left:14px;bottom:12px;color:#888}
+.steps{padding:0 clamp(16px,3vw,40px) 24px;display:flex;flex-direction:column;position:relative}
+.snav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.snav button{all:unset;cursor:pointer;border-top:1px solid #c4c4c4;padding-top:8px;font-family:var(--lcd);font-size:12px;text-transform:uppercase;color:#999;position:relative;transition:color .3s}
+.snav button i{position:absolute;top:-1px;left:0;right:0;height:1px;background:#000;transform:scaleX(0);transform-origin:left}
+.snav button.on,.snav button:hover{color:#000}
+.snav button.off{cursor:default;color:#bbb}
+.snav em{font-style:normal;background:var(--ac);color:#000;padding:0 4px;margin-left:6px}
+#hws{position:relative;flex:1}
+.hw{position:absolute;inset:44px 0 0 0;display:flex;flex-direction:column;visibility:hidden}
+.hw.on{visibility:visible}
+.hw .title{font-size:clamp(44px,5.6vw,96px);letter-spacing:-.04em;line-height:1}
+.hw .txt{margin-top:auto;max-width:440px;font-size:14px;line-height:1.5}
+
+#team{background:var(--gr);color:#000;padding:140px 0 80px}
+#team .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-bottom:56px}
+#team h2{font-size:clamp(30px,3.4vw,52px);line-height:1.02;letter-spacing:-.03em}
+#team .top p{font-size:14px;max-width:440px;justify-self:end}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 14px}
+.tm .ph{aspect-ratio:4/5;background:#151515;position:relative;overflow:hidden}
+.tm .ph canvas{width:100%;height:100%;display:block}
+.tm h3{font-size:16px;margin-top:10px;letter-spacing:-.01em}
+.tm .lcd{display:inline-block;background:var(--ac);font-size:11px;padding:1px 5px;margin-top:4px}
+.stat{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.stat b{font-weight:300;font-size:clamp(64px,8vw,120px);letter-spacing:-.05em;line-height:1}
+.stat p{font-size:13px;max-width:200px;margin-top:8px}
+.join{background:var(--ac);display:flex;flex-direction:column;justify-content:space-between;padding:20px;aspect-ratio:4/5}
+.join p{font-size:clamp(22px,2.2vw,34px);letter-spacing:-.03em;line-height:1.05;max-width:14ch}
+
+#part{background:#000}
+#part .c-steps-inner{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;padding:0 clamp(16px,3vw,40px)}
+.pl-wrap{position:relative;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.pl-list{position:absolute;left:0;right:0;top:50%}
+.partner{display:block;font-size:clamp(34px,4.6vw,72px);letter-spacing:-.035em;line-height:1.14;color:#3c3c3c;transition:color .5s,transform .8s var(--ex)}
+.partner.is-active{color:var(--ac);transform:translateX(14px)}
+.pinfo{align-self:center;border-left:1px solid var(--line);padding-left:20px;min-height:200px}
+.pinfo .logo2{font-size:26px;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
+.pinfo .logo2 i{width:18px;height:18px;border-radius:50%;border:4px solid var(--ac);flex:none}
+.pinfo p{font-size:14px;color:#bbb;margin-top:16px;max-width:320px}
+
+#news{background:var(--gr);color:#000;padding:110px 0 80px}
+#news h2{font-size:clamp(60px,10vw,170px);letter-spacing:-.05em;line-height:.95;display:flex;justify-content:space-between;flex-wrap:wrap;overflow:hidden}
+#news h2 span{display:inline-block}
+.ng{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:56px}
+.nc{border-left:1px solid #cfcfcf;padding-left:14px;display:flex;flex-direction:column;gap:14px;position:relative}
+.nc::before{content:"";position:absolute;left:-1px;top:0;width:1px;height:100%;background:var(--ac);transform:scaleY(0);transform-origin:top;transition:transform .8s var(--ex)}
+.nc:hover::before{transform:none}
+.nc .lcd{color:#777;font-size:12px}
+.nc h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;max-width:34ch}
+.nc .im{overflow:hidden;aspect-ratio:16/10;margin-top:auto}
+.nc img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s var(--ex)}
+.nc:hover img{transform:scale(1)}
+
+#ev{background:var(--gr);color:#000;padding:20px 0 110px}
+#ev .h{font-family:var(--lcd);font-size:13px;color:#777;padding-bottom:10px;text-transform:uppercase}
+.er{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 34px;gap:14px;align-items:center;padding:24px 0;position:relative;overflow:hidden}
+.er .ln{position:absolute;left:0;right:0;top:0;height:1px;background:#cfcfcf}
+.er h3{font-size:clamp(22px,2.4vw,36px);letter-spacing:-.03em}
+.er .lcd{color:#555}
+.er::before{content:"";position:absolute;inset:0;background:var(--ac);clip-path:inset(100% 0 0 0);transition:clip-path .7s var(--ex);z-index:0}
+.er>*{position:relative;z-index:1}
+.er:hover::before{clip-path:inset(0 0 0 0)}
+.er .arr{transition:transform .6s var(--ex)}.er:hover .arr{transform:rotate(45deg)}
+
+footer{background:#000;overflow:hidden}
+.footer_wrap{padding:90px clamp(16px,3vw,40px) 24px}
+.fg{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:24px}
+.fg p.big{font-size:clamp(26px,2.8vw,42px);letter-spacing:-.03em;line-height:1.05;max-width:14ch}
+.fg ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;color:#bbb;align-content:start}
+.fg ul a{position:relative}
+.fg ul a::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:100%;background:var(--ac);transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ex)}
+.fg ul a:hover{color:#fff}.fg ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.fw{font-size:clamp(80px,19vw,300px);letter-spacing:-.06em;line-height:.8;margin-top:80px;white-space:nowrap;display:flex;align-items:flex-end;gap:.08em;overflow:hidden;padding-bottom:.08em}
+.fw svg{height:.72em;width:auto;flex:none;color:#fff}.fw span{flex:none;display:block}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#777;margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+
+@media(max-width:900px){
+ .hc{grid-template-columns:1fr}.hc .brand{display:none}
+ .c-gallery-item{width:38vw}
+ #about .aboutstep{left:clamp(16px,3vw,40px);width:auto}
+ #how .c-steps-inner{grid-template-columns:1fr;grid-template-rows:34svh 1fr}.viz{margin:0 16px 12px}
+ .tg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #team .top{grid-template-columns:1fr}#team .top p{justify-self:start}
+ #part .c-steps-inner{grid-template-columns:1fr;grid-template-rows:1fr auto}.pinfo{min-height:0;padding:0 0 40px 16px}
+ .ng{grid-template-columns:1fr}
+ .er{grid-template-columns:minmax(0,1fr) 34px}.er .lcd{grid-column:1}
+ .fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}
+ .spec{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pill .lcd .clk{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="cur" aria-hidden="true"><span>Read</span></div>
+<div id="ld" aria-hidden="true"><div class="b"><span class="mask"><svg class="logo" viewBox="0 0 48 48"><use href="#mk"/></svg></span><span class="mask"><span>Halcyon Orbital</span></span></div><div class="n">000</div><div class="bar"></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mk" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9" fill="currentColor"/><path d="M24 3a21 21 0 1 1-21 21" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="24" cy="3" r="4" fill="#ff5a1f"/></symbol>
+</defs></svg>
+
+<header id="hd">
+ <a href="#hero" aria-label="Halcyon Orbital home"><svg class="logo" viewBox="0 0 48 48"><use href="#mk"/></svg></a>
+ <div class="pill"><span class="tick"></span><span class="lcd"><span id="sec">Home</span><span class="clk" id="clk">TLS 00:00</span></span><a class="btn sq k mg" href="#how" aria-label="How it works">+</a><a class="btn mg" href="#ev"><span class="t"><i>Contact us</i><i>Contact us</i></span></a></div>
+</header>
+
+<main>
+<section id="hero" data-s="Home">
+ <div class="vis"><img class="poster" src="assets/hero-poster.jpg" alt=""><video id="hv" src="assets/hero.mp4" muted playsinline loop autoplay preload="auto" poster="assets/hero-poster.jpg"></video></div>
+ <div class="hc">
+  <div class="brand"><span class="title">Halcyon Orbital</span></div>
+  <h1 id="h1">
+   <span><span class="wd">Digitizing</span> <span class="wd">the</span> <span class="wd">engineering</span></span>
+   <span><span class="wd">of</span> <span class="wd">satellite</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="wd">missions,</span></span>
+   <span class="r"><span class="wd">from</span> <span class="wd">first</span> <span class="wd">sketch</span></span>
+   <span class="r"><span class="wd">to</span> <span class="wd">first</span> <span class="wd">light</span></span>
+  </h1>
+  <div class="hfoot"><p id="htxt">A mission design platform with three promises: faster bids, lighter spacecraft, and fewer surprises between the clean room and orbit.</p><span class="lcd sd"><span id="sdn">[ Scroll down ]</span></span></div>
+ </div>
+ <div class="rect"></div>
+</section>
+
+<section class="gallery" id="gal" data-s="Intro" data-dk>
+ <div class="c-gallery"><div class="c-gallery-wrapper" id="cgw"></div></div>
+ <h2 class="c-gallery-title" id="gt">Space moves <b>the world</b></h2>
+ <span class="lcd">Move your cursor · scroll faster to fly</span>
+</section>
+
+<section class="c-steps" id="about" data-s="Intro">
+ <div class="c-steps-inner">
+  <div class="ab-head"><div class="prog"><span><i></i></span><span><i></i></span><span><i></i></span></div><div class="ab-row"><span class="lcd"><span id="abn">01</span> / 03 · Why</span></div></div>
+  <div class="step aboutstep" data-anim="chars"><p class="title">Before a satellite can fly, every gram, watt and bit on board has to be engineered, checked and signed off.</p></div>
+  <div class="step aboutstep" data-anim="chars"><p class="title">Today that work lives in hundreds of spreadsheets, documents and email threads that never agree.</p></div>
+  <div class="step aboutstep" data-anim="chars"><p class="title">Every change costs weeks. Every week costs the mission.</p></div>
+ </div>
+</section>
+
+<section id="prod" data-s="Platform" data-dk>
+ <div class="img"><img id="pimg" src="assets/sat-grey.jpg" alt="A compact earth observation satellite on a grey studio background">
+  <button class="hot" style="left:37%;top:44%" data-l="Payload camera" aria-label="Payload camera"></button>
+  <button class="hot" style="left:57%;top:38%" data-l="Solar array · 420 W" aria-label="Solar array"></button>
+  <button class="hot" style="left:47%;top:60%" data-l="Reaction wheels × 4" aria-label="Reaction wheels"></button>
+ </div>
+ <div class="cap w">
+  <h2 class="rl">Missions take<br><b>many orbits</b></h2>
+  <div class="tabs" role="tablist" id="tabs"><span class="pillbg"></span></div>
+  <div class="spec" id="spec"></div>
+  <p class="note" style="margin-top:14px">Sample figures for the concept.</p>
+ </div>
+</section>
+
+<section class="c-steps" id="ind" data-s="Problem">
+ <div class="c-steps-inner">
+  <div class="step slide" data-anim="slide" data-scrub data-length="480"><h2 class="title">Spacecraft engineering doesn’t scale</h2></div>
+  <div class="step rv" data-anim="reveal" data-scrub data-length="160">
+   <div class="bars"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+   <div class="inner"><p class="title">Until the whole mission lives in one model.</p></div>
+   <div class="sub lcd" id="isub">Halcyon core engine</div>
+  </div>
+ </div>
+</section>
+
+<section class="c-steps" id="how" data-s="Solution" data-dk>
+ <div class="c-steps-inner">
+  <div class="viz"><canvas id="cv"></canvas><span class="lcd" id="vzl">Inputs</span></div>
+  <div class="steps"><div class="snav" id="snav"></div><div id="hws"></div></div>
+ </div>
+</section>
+
+<section id="team" data-s="Team" data-dk>
+ <div class="w">
+  <div class="top"><h2 class="rl">The team building the future of mission engineering</h2><p class="rl">Founded by former payload and systems engineers from commercial and agency programmes, guided by an advisory board of flight directors, launch providers and insurers. Names and roles are placeholders for the concept.</p></div>
+  <div class="tg" id="tg"></div>
+ </div>
+</section>
+
+<section class="c-steps" id="part" data-s="Partners">
+ <div class="c-steps-inner">
+  <div class="pl-wrap"><div class="pl-list" id="pl"></div></div>
+  <div class="pinfo" id="pi"></div>
+ </div>
+</section>
+
+<section id="news" data-s="News" data-dk>
+ <div class="w"><h2><span>Our</span><span>latest</span><span>news</span></h2><div class="ng" id="ng"></div></div>
+</section>
+
+<section id="ev" data-s="Events" data-dk>
+ <div class="w"><div class="h">Events · sample listings</div><div id="el"></div></div>
+</section>
+</main>
+
+<footer data-s="Contact">
+ <div class="footer_wrap">
+  <div class="fg">
+   <div><p class="big">Join us in rethinking how missions reach orbit</p><a class="btn mg" style="margin-top:24px" href="#team"><span class="t"><i>Join the team</i><i>Join the team</i></span></a></div>
+   <ul><li><a href="#gal">Intro</a></li><li><a href="#how">How it works</a></li><li><a href="#team">Team</a></li><li><a href="#part">Partners</a></li><li><a href="#news">News</a></li></ul>
+   <ul><li>hello@halcyon-orbital.example</li><li><a href="#">Legal notice</a></li><li><a href="#">Terms</a></li><li><a href="#">Data privacy</a></li></ul>
+   <ul><li class="lcd" style="color:#888">Toulouse, France</li><li class="lcd" id="clk2">00:00</li></ul>
+  </div>
+  <div class="fw"><svg viewBox="0 0 48 48" class="fbr"><use href="#mk"/></svg><span class="fbr">halcyon</span></div>
+  <div class="fb lcd"><span>© 2026 Halcyon Orbital, concept</span><span>Assets generated with Google Flow</span></div>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrambleTextPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const AC='#ff5a1f',SCR='%*£%/V+*{}-)(';
+gsap.registerPlugin(ScrollTrigger,SplitText,ScrambleTextPlugin);
+gsap.defaults({ease:'power4.out'});
+
+/* smooth scroll */
+let lenis=null;
+if(!RM&&window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:.9});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+const goTo=y=>lenis?lenis.scrollTo(y,{duration:1.6}):(typeof y==='number'?window.scrollTo(0,y):y.scrollIntoView());
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');const t=h.length>1&&document.querySelector(h);if(!t)return;e.preventDefault();goTo(t)}));
+
+/* cursor + magnetic buttons */
+const cur=$('#cur');
+if(matchMedia('(hover:hover)').matches){
+ const cx=gsap.quickTo(cur,'x',{duration:.35,ease:'power3'}),cy=gsap.quickTo(cur,'y',{duration:.35,ease:'power3'});
+ addEventListener('mousemove',e=>{cx(e.clientX);cy(e.clientY)});
+ document.addEventListener('mouseover',e=>{const t=e.target,n=!!t.closest('.nc');cur.classList.toggle('big',n);cur.classList.toggle('link',!n&&!!t.closest('a,button'))});
+ $$('.mg').forEach(b=>{const qx=gsap.quickTo(b,'x',{duration:.6,ease:'elastic.out(1,.4)'}),qy=gsap.quickTo(b,'y',{duration:.6,ease:'elastic.out(1,.4)'});
+  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.3);qy((e.clientY-r.top-r.height/2)*.4)});
+  b.addEventListener('mouseleave',()=>{qx(0);qy(0)})});
+}
+
+/* header */
+const hd=$('#hd'),sec=$('#sec');let curS='Home';
+const label=v=>{if(v===curS)return;curS=v;gsap.to(sec,{duration:.8,ease:'none',overwrite:true,scrambleText:{text:v,chars:SCR,speed:.5}})};
+$$('[data-s]').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:x=>x.isActive&&label(s.dataset.s)}));
+let dkSec=false,dkInd=false;const applyDk=()=>hd.classList.toggle('dk',dkSec||dkInd);
+$$('[data-dk]').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 40px',end:'bottom 40px',onToggle:x=>{if(x.isActive){dkSec=true}else if(!$$('[data-dk]').some(o=>{const r=o.getBoundingClientRect();return r.top<=40&&r.bottom>=40})){dkSec=false}applyDk()}}));
+let lastY=0,hidden=false;ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{const y=s.scroll(),dn=y>lastY+2&&y>300,up=y<lastY-2;if(dn&&!hidden){hidden=true;gsap.to(hd,{yPercent:-120,duration:.6,ease:'power3',overwrite:'auto'})}else if(up&&hidden){hidden=false;gsap.to(hd,{yPercent:0,duration:.6,ease:'power3',overwrite:'auto'})}lastY=y}});
+const tick=()=>{const t=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'});$('#clk').textContent='TLS '+t;$('#clk2').textContent=t};tick();setInterval(tick,15000);
+
+function revealLines(el){const s=SplitText.create(el,{type:'lines',mask:'lines',linesClass:'sl'});gsap.from(s.lines,{yPercent:110,duration:1.2,stagger:.1,scrollTrigger:{trigger:el,start:'top bottom-=20%',once:true}})}
+
+/* loader -> hero enter (port of c-hero) */
+const ld=$('#ld'),cnt={v:0},hv=$('#hv');hv.addEventListener('error',()=>hv.remove());
+function heroEnter(){
+ const sub=SplitText.create('.hc .brand .title',{type:'words',mask:'words'}),txt=SplitText.create('#htxt',{type:'words',mask:'words'});
+ gsap.timeline({defaults:{duration:3.2,ease:'expo.out'}})
+  .from('#hero .vis',{scale:1.4},0)
+  .fromTo(sub.words,{yPercent:-200},{yPercent:0,stagger:.1},'<+=0.6')
+  .fromTo('#h1 .wd',{xPercent:()=>gsap.utils.random([-1,1])*20},{xPercent:0,stagger:.1},'<')
+  .fromTo('#h1 .wd',{autoAlpha:0},{autoAlpha:1,stagger:.1,duration:1},'<')
+  .fromTo(txt.words,{yPercent:100},{yPercent:0,stagger:.03,duration:1},'<+=0.2')
+  .from('.rect',{scaleY:0,duration:1.8},'<+=0.25')
+  .fromTo('#sdn',{yPercent:100},{yPercent:0,duration:1.2},'<+=1');
+}
+gsap.set('#h1 .wd',{autoAlpha:0});
+gsap.timeline()
+ .from('#ld .b>*>*',{yPercent:110,duration:1,stagger:.08})
+ .to(cnt,{v:100,duration:RM?.1:1.8,ease:'power2.inOut',onUpdate(){$('#ld .n').textContent=String(Math.round(cnt.v)).padStart(3,'0')}},0)
+ .to('#ld .bar',{scaleX:1,duration:RM?.1:1.8,ease:'power2.inOut'},0)
+ .to('#ld .b>*>*',{yPercent:-110,duration:.8,stagger:.05,ease:'power4.in'})
+ .to(ld,{clipPath:'inset(0 0 100% 0)',duration:1.1,ease:'expo.inOut'},'-=.2')
+ .add(heroEnter,'-=.8')
+ .set(ld,{display:'none'});
+gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true,invalidateOnRefresh:true}})
+ .fromTo('#hero .vis',{yPercent:0,opacity:1},{yPercent:50,opacity:.1},0)
+ .fromTo('.rect',{yPercent:0},{yPercent:-200},0)
+ .fromTo('#h1',{yPercent:0},{yPercent:-25},0);
+
+/* gallery: port of Osborne c-gallery */
+(()=>{
+ const N=16,PERS=1000,ZEND=400,CLEAR=24,FADE=60,PAD=1.2;
+ const srcs=[1,7,3,12,5,8,2,13,4,9,6,14,10,15,11,16].map(i=>`assets/g/g${String(i).padStart(2,'0')}.jpg`);
+ srcs.forEach(s=>{const i=new Image();i.src=s});
+ const sec=$('#gal'),wrap=$('#cgw'),title=$('#gt');
+ wrap.innerHTML=Array.from({length:N},()=>'<div class="c-gallery-item"><img alt=""></div>').join('');
+ const items=$$('.c-gallery-item',wrap);
+ let idx=0,incr=1200,halfW=0,halfH=0,zone={left:0,right:0,top:0,bottom:0};const dObj={delta:0};
+ const deltaTo=gsap.quickTo(dObj,'delta',{duration:2,ease:'power1'});
+ const rotY=gsap.quickTo(wrap,'rotationY',{duration:.5,ease:'power1'}),rotX=gsap.quickTo(wrap,'rotationX',{duration:.5,ease:'power1'});
+ gsap.set(wrap,{transformPerspective:PERS});
+ const depths=items.map(it=>({item:it,img:it.querySelector('img'),z:-3*innerWidth,s:.5,o:0,px:0,py:0}));
+ function measure(){halfW=items[0].offsetWidth/2;halfH=items[0].offsetHeight/2;const r=title.getBoundingClientRect(),sr=sec.getBoundingClientRect();zone={left:r.left-CLEAR,right:r.right+CLEAR,top:r.top-sr.top-CLEAR,bottom:r.bottom-sr.top+CLEAR}}
+ function randOut(){const W=innerWidth,H=innerHeight,o=zone,sw=halfW*PAD,sh=halfH*PAD,b={xMin:o.left-sw,xMax:o.right+sw,yMin:o.top-sh,yMax:o.bottom+sh};let x,y,n=0;
+  do{x=Math.random()*W;y=Math.random()*H}while(++n<50&&x>b.xMin&&x<b.xMax&&y>b.yMin&&y<b.yMax);return{x:x/W,y:y/H}}
+ function clearance(x,y,hw,hh){const o=zone,dx=Math.max(o.left-(x+hw),x-hw-o.right,0),dy=Math.max(o.top-(y+hh),y-hh-o.bottom,0);return Math.min(1,Math.max(dx,dy)/FADE)}
+ function render(t){const e=PERS/(PERS-t.z),cx=innerWidth/2,cy=innerHeight/2,x=cx+(t.px-cx)*e,y=cy+(t.py-cy)*e,s=e*t.s;
+  t.item.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) scale(${s})`;t.item.style.zIndex=e*1000|0;t.img.style.opacity=t.o*clearance(x,y,halfW*s,halfH*s)}
+ function update(t){const p=randOut();t.px=p.x*innerWidth;t.py=p.y*innerHeight;idx=(idx+1)%srcs.length;t.img.src=srcs[idx];render(t)}
+ measure();addEventListener('resize',measure);depths.forEach(update);
+ const TL=gsap.timeline({paused:true});
+ TL.to(depths,{z:ZEND,ease:'none',duration:N,stagger:{each:1,repeat:-1,onRepeat(){update(this.targets()[0])}}})
+   .to(depths,{keyframes:[{o:1,s:1,duration:5,ease:'power4.out'},{o:1,s:1,duration:N-7.5,ease:'none'},{o:0,s:1.2,duration:2.5,ease:'power4.in'}],stagger:{each:1,repeat:-1}},'<');
+ let to=null;
+ const onRender=(t,dt)=>{incr+=dObj.delta/300+dt/500;TL.time(incr);depths.forEach(render)};
+ ScrollTrigger.create({trigger:sec,start:'top bottom',end:'bottom top',
+  onUpdate:s=>{deltaTo(s.getVelocity()/20);clearTimeout(to);to=setTimeout(()=>deltaTo(0),120)},
+  onToggle:s=>{if(s.isActive){measure();gsap.ticker.add(onRender)}else gsap.ticker.remove(onRender)}});
+ sec.addEventListener('mousemove',e=>{rotY((e.clientX/innerWidth-.5)*10);rotX(-(e.clientY/innerHeight-.5)*10)});
+ sec.addEventListener('mouseleave',()=>{rotY(0);rotX(0)});
+ const ts=SplitText.create(title,{type:'words,chars'});
+ gsap.fromTo(ts.chars,{autoAlpha:0},{autoAlpha:1,duration:.6,stagger:.03,ease:'power1.out',scrollTrigger:{trigger:sec,start:'top center',once:true}});
+})();
+
+/* steps scroll (port of stepsScroll) */
+function buildAnim(kind,s){const t=gsap.timeline(),el=$('.title',s)||s;
+ if(kind==='chars'){const o=SplitText.create(el,{type:'words,chars'});t.fromTo(o.chars,{autoAlpha:0},{autoAlpha:1,duration:.6,stagger:.02,ease:'power1.out'});t.from(o.chars,{color:AC,duration:.1,stagger:.02,ease:'power1.out'},.25)}
+ else if(kind==='slide'){
+  const o=SplitText.create(el,{type:'words,chars'}),wc=o.words.map(w=>o.chars.filter(c=>w.contains(c)));
+  const rects=o.words.map(w=>w.getBoundingClientRect()),cen=rects.map(r=>r.left+r.width/2),last=rects[rects.length-1],v=last?last.right+last.width:el.offsetWidth;
+  t.fromTo(el,{x:innerWidth},{x:-v,ease:'power1.inOut'},0);
+  const col=gsap.utils.interpolate(AC,'#ffffff'),b=.06,A=.35,ez=gsap.parseEase('power1.out');
+  t.eventCallback('onUpdate',()=>{const a=innerWidth,c=a*.4,u=a*.5,S=gsap.getProperty(el,'x');
+   o.words.forEach((w,l)=>{const m=cen[l]+S,k=l===0?m:cen[l-1]+S,ww=l===0?a:c,P=ez(gsap.utils.clamp(0,1,gsap.utils.mapRange(ww+u,ww-u,0,1,k))),I=gsap.utils.clamp(.2,1,gsap.utils.mapRange(c*.5-u*.5,c*.5+u*.5,.2,1,m));
+    gsap.set(w,{xPercent:(1-P)*100,opacity:I});const C=wc[l],L=gsap.utils.clamp(0,1,gsap.utils.mapRange(a,a*.65,0,1,m)),O=(C.length-1)*b+A;
+    C.forEach((ch,V)=>gsap.set(ch,{color:col(gsap.utils.clamp(0,1,(L*O-V*b)/A))}))})});
+ }
+ else{const o=SplitText.create(el,{type:'lines',mask:'lines'});t.from(o.lines,{yPercent:110,duration:1.2,stagger:.1})}
+ return t}
+function Steps(root,{onIndex,build,extra}={}){
+ const steps=$$('.step',root),lines=$$('.prog i',root);
+ const lens=steps.map(s=>parseFloat(s.dataset.length)||100),tot=lens.reduce((a,b)=>a+b,0);let acc=0;
+ const bounds=lens.map(l=>{const b={start:acc/tot,span:l/tot};acc+=l;return b});
+ root.style.height=tot+'vh';steps.forEach(s=>s.classList.add('c-steps-item'));
+ const anims=steps.map(s=>{const tl=(build&&build(s.dataset.anim,s))||buildAnim(s.dataset.anim||'lines',s);tl.pause(0);return{tl,scrub:s.hasAttribute('data-scrub')}});
+ gsap.set(steps,{autoAlpha:0});lines.length&&gsap.set(lines,{scaleX:0,transformOrigin:'left center'});
+ let ci=-1,entered=false,armed=true;
+ const play=()=>{const a=anims[ci];a&&!a.scrub&&a.tl.restart()};
+ function go(i){const p=ci;ci=i;if(p>-1){gsap.to(steps[p],{autoAlpha:0,duration:1,ease:'power2.out'});anims[p].scrub||anims[p].tl.pause(0)}gsap.to(steps[i],{autoAlpha:1,duration:1,ease:'power2.out'});onIndex&&onIndex(i);entered&&play()}
+ function onScroll(p){let i=bounds.findIndex(b=>p<b.start+b.span);if(i<0)i=steps.length-1;const b=bounds[i],q=gsap.utils.clamp(0,1,(p-b.start)/b.span);
+  lines.forEach((l,j)=>gsap.set(l,{scaleX:j<i?1:j===i?q:0}));if(i!==ci)go(i);anims[i].scrub&&anims[i].tl.progress(q);extra&&extra(i,q)}
+ ScrollTrigger.create({trigger:root,start:'top top',end:'bottom bottom',invalidateOnRefresh:true,onUpdate:s=>onScroll(s.progress)});
+ ScrollTrigger.create({trigger:root,start:'top top',end:'bottom bottom',onToggle:t=>{entered=t.isActive;if(t.isActive&&armed){armed=false;play()}}});
+ ScrollTrigger.create({trigger:root,start:'top bottom',end:'bottom top',onToggle:t=>{if(!t.isActive){armed=true;anims.forEach(a=>a.scrub||a.tl.pause(0))}}});
+ onScroll(0);
+}
+
+/* about */
+Steps($('#about'),{onIndex:i=>{$('#abn').textContent=String(i+1).padStart(2,'0')}});
+
+/* industrial: slide, then reveal (bars rise, scale x3, fade to grey, title) */
+let subPlayed=false;
+const subTL=gsap.timeline({paused:true}).from('#isub',{autoAlpha:0,duration:.3}).to('#isub',{duration:1.2,ease:'expo.out',scrambleText:{text:'Halcyon core engine',chars:SCR,speed:.5}},0);
+Steps($('#ind'),{build:(kind,s)=>{if(kind!=='reveal')return null;
+  const bars=$$('.bar',s),t=gsap.timeline();
+  t.fromTo(bars,{yPercent:100,scale:1},{yPercent:0,scale:3,ease:'none',stagger:.075})
+   .to(bars,{background:'#f0f0f0',ease:'none',duration:.5,stagger:.075},'<+=0.5');
+  const o=SplitText.create($('.title',s),{type:'words,chars'});
+  t.add(gsap.timeline().fromTo(o.chars,{autoAlpha:0},{autoAlpha:1,duration:.6,stagger:.02,ease:'power1.out'}).from(o.chars,{color:AC,duration:.1,stagger:.02},.25),.7);
+  return t},
+ extra:(i,q)=>{const on=i===1&&q>=.85;if(on!==subPlayed){subPlayed=on;on?subTL.restart():subTL.pause(0)}const d=i===1&&q>=.2;if(d!==dkInd){dkInd=d;applyDk()}}});
+
+/* product */
+gsap.fromTo('#pimg',{scale:.7,y:80,rotation:-4},{scale:1,y:0,rotation:0,ease:'none',scrollTrigger:{trigger:'#prod',start:'top bottom',end:'top top',scrub:true}});
+gsap.from('#prod .hot',{scale:0,stagger:.12,duration:1,ease:'back.out(3)',scrollTrigger:{trigger:'#prod .img',start:'center center',once:true}});
+const pimg=$('#pimg'),px=gsap.quickTo(pimg,'xPercent',{duration:1,ease:'power3'}),py=gsap.quickTo(pimg,'yPercent',{duration:1,ease:'power3'});
+$('#prod .img').addEventListener('mousemove',e=>{px((e.clientX/innerWidth-.5)*-3);py((e.clientY/innerHeight-.5)*-3)});
+const orbits=[
+ {k:'LEO',v:[['Altitude','550 km'],['Mass budget','180 kg'],['Design time','6 wks'],['Power','420 W']]},
+ {k:'GEO',v:[['Altitude','35 786 km'],['Mass budget','3 400 kg'],['Design time','14 wks'],['Power','12 kW']]},
+ {k:'Lunar',v:[['Transfer','4.5 days'],['Mass budget','620 kg'],['Design time','11 wks'],['Power','1.1 kW']]},
+ {k:'Deep space',v:[['Distance','1.5 AU'],['Mass budget','900 kg'],['Design time','20 wks'],['Power','800 W']]}];
+const tabs=$('#tabs'),spec=$('#spec'),pbg=$('.pillbg',tabs);
+tabs.insertAdjacentHTML('beforeend',orbits.map((o,i)=>`<button role="tab" aria-selected="${i===0}">${o.k}</button>`).join(''));
+const tbs=$$('button',tabs);
+spec.innerHTML=orbits[0].v.map(([a,b])=>`<div><span class="lcd">${a}</span><b>${b}</b></div>`).join('');
+function show(i,first){tbs.forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ gsap.to(pbg,{x:tbs[i].offsetLeft,width:tbs[i].offsetWidth,duration:first?0:.7,ease:'expo.out'});
+ if(first)return;
+ $$('div',spec).forEach((d,j)=>{const[a,b]=orbits[i].v[j];$('.lcd',d).textContent=a;gsap.to($('b',d),{duration:.9,ease:'none',delay:j*.06,overwrite:true,scrambleText:{text:b,chars:'0123456789',speed:.6}})})}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(tbs.indexOf(b))});
+tabs.addEventListener('keydown',e=>{const i=tbs.findIndex(b=>b.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:3))%4;show(n);tbs[n].focus()}});
+document.fonts.ready.then(()=>show(0,true));
+
+/* how it works (port of howitworks slider) */
+const steps=[
+ ['Requirements','Inputs','Engineers drop in the mission brief: payload specs, orbit, launch envelope and standards, often hundreds of pages. Halcyon reads and structures it into one clean, traceable set of requirements.'],
+ ['Core engine','Engine','The engine sizes every subsystem at once: power, thermal, attitude control, comms and propulsion. Each change ripples through the mass, power and link budgets in seconds.'],
+ ['Dossier','Output','A complete, reviewable design dossier comes out the other end: budgets, trade studies, compliance matrix and drawings ready for the bid.'],
+ ['Cost model','Soon','Parametric cost and schedule estimates linked to the same model, so price and design never drift apart.']];
+const live=steps.slice(0,3);
+$('#snav').innerHTML=steps.map((s,i)=>`<button class="${i===3?'off':''}" ${i===3?'aria-disabled="true"':''}>${s[0]}${i===3?'<em>Soon</em>':''}<i></i></button>`).join('');
+$('#hws').innerHTML=live.map(s=>`<div class="hw"><h3 class="title">${s[0]}</h3><p class="txt">${s[2]}</p></div>`).join('');
+const navs=$$('#snav button'),hws=$$('.hw'),nbars=navs.map(n=>$('i',n));
+const htl=hws.map(h=>{const t=gsap.timeline({paused:true}),c=SplitText.create($('.title',h),{type:'chars'}),w=SplitText.create($('.txt',h),{type:'words',mask:'words'});
+ t.from(c.chars,{x:20,yPercent:40,opacity:0,duration:1.2,stagger:.015},0).from(w.words,{yPercent:110,duration:1.2,stagger:.01},.15);return t});
+const how=$('#how');how.style.height=live.length*100+'vh';
+let hi=-1,stepP=0;
+function setH(i){if(i===hi)return;hi>-1&&htl[hi].pause(0);hi=i;navs.forEach((n,j)=>n.classList.toggle('on',j===i));hws.forEach((h,j)=>h.classList.toggle('on',j===i));htl[i].restart();gsap.to('#vzl',{duration:.6,ease:'none',overwrite:true,scrambleText:{text:live[i][1],chars:'upperCase',speed:.5}})}
+const hST=ScrollTrigger.create({trigger:how,start:'top top',end:'bottom bottom',invalidateOnRefresh:true,onUpdate:s=>{stepP=s.progress;const x=gsap.utils.clamp(0,.9999,s.progress)*live.length,i=Math.floor(x),r=x-i;nbars.slice(0,3).forEach((b,j)=>gsap.set(b,{scaleX:j<i?1:j===i?r:0}));setH(i)}});
+setH(0);
+navs.slice(0,3).forEach((n,i)=>n.addEventListener('click',()=>goTo(hST.start+(i+.02)/live.length*(hST.end-hST.start))));
+
+const cv=$('#cv'),ctx=cv.getContext('2d');let mx=.5,my=.5,vizOn=false;
+cv.parentElement.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height});
+ScrollTrigger.create({trigger:how,start:'top bottom',end:'bottom top',onToggle:s=>{const was=vizOn;vizOn=s.isActive;vizOn&&!was&&requestAnimationFrame(draw)}});
+function draw(t){if(!vizOn)return;const w=cv.clientWidth,h=cv.clientHeight,dp=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp)}
+ ctx.setTransform(dp,0,0,dp,0,0);ctx.clearRect(0,0,w,h);
+ const st=Math.min(2,Math.floor(stepP*3)),c={x:w/2+(mx-.5)*30,y:h/2+(my-.5)*30};
+ [[.08,.12],[.92,.12],[.08,.88],[.92,.88]].forEach(([u,v])=>{const sx=u*w,sy=v*h;ctx.fillStyle='#b9b9b9';
+  for(let j=0;j<8;j++){const q=((j/8)+t/5000*(1+st))%1;ctx.globalAlpha=Math.sin(q*Math.PI);ctx.beginPath();ctx.arc(sx+(c.x-sx)*q,sy+(c.y-sy)*q,2.4,0,7);ctx.fill()}
+  ctx.globalAlpha=1;ctx.fillStyle=AC;ctx.beginPath();ctx.arc(sx,sy,7,0,7);ctx.fill()});
+ const s=Math.min(w,h)*(.16+st*.035);
+ ctx.fillStyle=st>=1?'#000':'#cfcfcf';ctx.save();ctx.translate(c.x,c.y);ctx.rotate(st>=1?t/4000:0);ctx.fillRect(-s/2,-s/2,s,s);ctx.restore();
+ ctx.strokeStyle=st>=1?AC:'#999';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(c.x-8,c.y);ctx.lineTo(c.x+8,c.y);ctx.moveTo(c.x,c.y-8);ctx.lineTo(c.x,c.y+8);ctx.stroke();
+ if(st>=1){ctx.strokeStyle='rgba(0,0,0,.22)';for(let r=1;r<=3;r++){ctx.beginPath();ctx.arc(c.x,c.y,s*(.7+r*.35)+((t/30)%20),0,7);ctx.stroke()}}
+ if(st>=2){ctx.fillStyle='#000';for(let r=0;r<5;r++)ctx.fillRect(w*.64,h*.2+r*14,w*.24*(.55+.45*Math.sin(r+t/700)),6)}
+ if(!RM)requestAnimationFrame(draw)}
+
+/* team */
+const team=[['A. Morel','Co-founder & CEO'],['J. Okafor','Co-founder & CTO'],['L. Brandt','Head of systems'],['R. Sato','Software lead'],['M. Ferrand','Mission design'],['K. Ivanova','Business development']];
+const tc=([n,r])=>`<div class="tm"><div class="ph"><canvas width="240" height="300"></canvas></div><h3>${n}</h3><span class="lcd">${r}</span></div>`;
+$('#tg').innerHTML=tc(team[0])+`<div class="stat"><b>0+</b><p>years of combined spaceflight experience across the team and board</p></div>`+team.slice(1).map(tc).join('')+`<div class="join"><span class="lcd">Careers</span><p>Join us in reshaping how missions reach orbit</p><a class="btn k mg" href="#ev" style="align-self:start"><span class="t"><i>Open roles</i><i>Open roles</i></span></a></div>`;
+$$('.tm canvas').forEach((c,k)=>{const x=c.getContext('2d'),W=240,H=300,G=10,pts=[];
+ for(let yy=0;yy<H;yy+=G)for(let xx=0;xx<W;xx+=G){const dx=(xx-W/2)/(62+k*3),dy=(yy-H*.4)/76,dy2=(yy-H*1.04)/104,dx2=(xx-W/2)/104;if(dx*dx+dy*dy<1||dx2*dx2+dy2*dy2<1)pts.push({x:xx+5,y:yy+5,a:.25+Math.random()*.55,o:Math.random()<.07})}
+ let m={x:-999,y:-999},act=false;
+ const paint=()=>{x.fillStyle='#151515';x.fillRect(0,0,W,H);pts.forEach(p=>{const ddx=p.x-m.x,ddy=p.y-m.y,d=Math.hypot(ddx,ddy),f=Math.max(0,1-d/70),ox=ddx/(d||1)*f*16,oy=ddy/(d||1)*f*16;x.fillStyle=p.o||f>.5?AC:`rgba(255,255,255,${Math.min(1,p.a+f*.4)})`;x.beginPath();x.arc(p.x+ox,p.y+oy,2.6+f*1.4,0,7);x.fill()})};
+ paint();
+ const loop=()=>{paint();act&&requestAnimationFrame(loop)};
+ c.addEventListener('mouseenter',()=>{act=true;loop()});
+ c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();m={x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}});
+ c.addEventListener('mouseleave',()=>{act=false;m={x:-999,y:-999};paint()})});
+const sb=$('.stat b');ScrollTrigger.create({trigger:sb,start:'top 85%',once:true,onEnter:()=>{const o={v:0};gsap.to(o,{v:140,duration:2,ease:'expo.out',onUpdate:()=>sb.textContent=Math.round(o.v)+'+'})}});
+gsap.utils.toArray('#tg>*').forEach((el,i)=>gsap.from(el,{y:80,opacity:0,duration:1.4,delay:(i%4)*.08,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}}));
+
+/* partners (port of c-partners) */
+const parts=[['Orbit Foundry','Incubator for space hardware start-ups that has backed Halcyon since its first prototype, with lab access and mentoring from flight engineers.'],['Southwest Space Cluster','Regional cluster connecting Halcyon to integrators, test centres and suppliers across the south-west.'],['Northlight Capital','Seed investor focused on deep-tech companies that shorten engineering cycles.'],['Meridian Launch','Launch partner sharing interface data so mission designs start from real envelopes.'],['Cloudkeep','Sovereign cloud provider hosting the platform and every customer model.'],['Station Nine','Ground segment operator validating link budgets against live passes.'],['Polytechnic Space Lab','Research partner for thermal and radiation modelling.'],['Deeptech Fund','Public programme supporting Halcyon’s R&D roadmap.']];
+const part=$('#part'),pl=$('#pl'),pi=$('#pi'),pw=$('.pl-wrap');
+pl.innerHTML=parts.map(p=>`<span class="partner">${p[0]}</span>`).join('');
+const rows=$$('.partner',pl);part.style.height=parts.length*60+'vh';
+let travel=1,anchors=[],pc=-1,ptl=null,psplit=null;
+function pmeasure(){travel=rows[rows.length-1].offsetTop-rows[0].offsetTop||1;anchors=rows.map(r=>(r.offsetTop-rows[0].offsetTop)/travel)}
+function pset(i){if(i===pc)return;pc=i;rows.forEach((r,j)=>r.classList.toggle('is-active',j===i));
+ ptl&&ptl.kill();psplit&&psplit.revert();
+ pi.innerHTML=`<div class="logo2"><i></i>${parts[i][0]}</div><p>${parts[i][1]}</p>`;
+ psplit=SplitText.create($('p',pi),{type:'lines',mask:'lines'});
+ ptl=gsap.timeline().fromTo($('.logo2',pi),{autoAlpha:0},{autoAlpha:1,duration:1.2}).fromTo(psplit.lines,{yPercent:110},{yPercent:0,duration:.82,stagger:.03},'<')}
+gsap.fromTo(pw,{yPercent:50},{yPercent:0,ease:'power1.out',scrollTrigger:{trigger:part,start:'top bottom',end:'top top',scrub:true}});
+ScrollTrigger.create({trigger:part,start:'top top',end:'bottom bottom',invalidateOnRefresh:true,onRefresh:pmeasure,onUpdate:s=>{const p=s.progress,h=rows[0].offsetHeight/2;gsap.set(pl,{y:-h-p*travel});let b=0,bd=1e9;anchors.forEach((a,j)=>{const d=Math.abs(p-a);if(d<bd){bd=d;b=j}});pset(b)}});
+pmeasure();gsap.set(pl,{y:-rows[0].offsetHeight/2});pset(0);
+
+/* news */
+const news=[['November 2026','Lunar relay study: what changes when your ground station is 384,000 km away','groundstation'],['October 2026','Pilot programme: we are looking for three mission teams','cleanroom'],['September 2026','Why mass budgets lie, and how a single model keeps them honest','macro']];
+$('#ng').innerHTML=news.map(n=>`<a class="nc" href="#news"><span class="lcd">${n[0]}</span><h3>${n[1]}</h3><div class="im"><img src="assets/${n[2]}.jpg" alt=""></div></a>`).join('');
+gsap.from('#news h2 span',{yPercent:110,duration:1.4,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:'#news',start:'top 75%',once:true}});
+gsap.utils.toArray('.nc').forEach((el,i)=>{const st={trigger:'#ng',start:'top 85%',once:true};
+ gsap.from(el,{y:80,opacity:0,duration:1.4,delay:i*.1,ease:'expo.out',scrollTrigger:st});
+ gsap.fromTo($('.im',el),{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.6,delay:.2+i*.1,ease:'expo.out',scrollTrigger:st,clearProps:'clipPath'})});
+
+/* events (port of c-event) */
+const evs=[['Orbital Systems Forum','Bremen, Germany','18–20 May 2027'],['SmallSat Builders Week','Denver, USA','10–13 Aug 2027'],['Mission Design Summit','Toulouse, France','5–7 Oct 2027']];
+$('#el').innerHTML=evs.map(e=>`<div class="er"><span class="ln"></span><h3>${e[0]}</h3><span class="lcd">${e[1]}</span><span class="lcd">${e[2]}</span><span class="btn sq k arr" aria-hidden="true">↗</span></div>`).join('');
+$$('.er').forEach((er,i)=>gsap.timeline({defaults:{ease:'expo.out',duration:1.2},scrollTrigger:{trigger:er,start:'top 92%',once:true}})
+ .from(er.querySelectorAll('h3,.lcd'),{x:-40,opacity:0,stagger:.3,clearProps:'all'},i*.1+.2)
+ .from($('.ln',er),{scaleX:0,transformOrigin:'left center',duration:1.8,clearProps:'all'},'<'));
+
+/* footer (port of c-footer) */
+gsap.timeline({defaults:{ease:'power1.out',duration:1},scrollTrigger:{trigger:'.footer_wrap',start:'top bottom',end:'bottom bottom',scrub:true,invalidateOnRefresh:true}})
+ .fromTo('.footer_wrap',{yPercent:-30,opacity:0},{yPercent:0,opacity:1}).fromTo('.fbr',{yPercent:-100},{yPercent:0,stagger:.1},'<');
+
+$$('.rl').forEach(revealLines);
+document.fonts.ready.then(()=>ScrollTrigger.refresh());
+addEventListener('load',()=>ScrollTrigger.refresh());
+}
+</script>
+</body>
+</html>
