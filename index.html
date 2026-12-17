@@ -95,14 +95,33 @@ header.dk .pill .lcd{color:#333}
 #about .aboutstep{inset:auto;position:absolute;top:calc(46% + 33px);right:clamp(16px,3vw,40px);width:calc(50% - 32px)}
 .aboutstep .title{font-size:clamp(24px,3vw,44px);line-height:1.1;letter-spacing:-.025em}
 
-#prod{background:var(--g2);color:#000;position:relative;overflow:hidden}
-#prod .img{height:100svh;display:grid;place-items:center;position:relative}
-#prod .img img{width:min(84%,1100px);will-change:transform;-webkit-mask-image:radial-gradient(ellipse 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50%,#000 62%,transparent 100%)}
-#prod .hot{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 0 rgba(255,90,31,.5);animation:pulse 2s infinite;cursor:pointer;border:0;padding:0}
-#prod .hot::after{content:attr(data-l);position:absolute;left:22px;top:50%;transform:translateY(-50%);white-space:nowrap;font:13px var(--lcd);text-transform:uppercase;background:#000;color:#fff;padding:4px 8px;opacity:0;transition:opacity .3s,transform .5s var(--ex);pointer-events:none}
-#prod .hot:hover::after,#prod .hot:focus-visible::after{opacity:1;transform:translate(4px,-50%)}
-@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(255,90,31,0)}100%{box-shadow:0 0 0 0 rgba(255,90,31,0)}}
-#prod .cap{text-align:center;padding:0 0 18vh}
+#prod{background:var(--g2);color:#000;position:relative}
+.ps{position:relative;height:520vh}
+.pst{position:sticky;top:0;height:100svh;overflow:hidden;background:#0b0b0b;color:#fff}
+.pfr{position:absolute;inset:0;will-change:clip-path}
+.pfr canvas{position:absolute;inset:-3%;width:106%;height:106%;display:block}
+.pfr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 22%,transparent 50%,rgba(0,0,0,.62));transition:opacity .8s}
+.pst.end .pfr::after{opacity:.25}
+.phud{position:absolute;top:84px;left:0;right:0;display:flex;justify-content:space-between;padding:0 clamp(16px,3vw,40px);color:rgba(255,255,255,.75);z-index:2}
+.phud .rec{display:inline-flex;align-items:center;gap:8px}.phud .rec i{width:7px;height:7px;border-radius:50%;background:var(--ac);animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,90,31,.55)}100%{box-shadow:0 0 0 18px rgba(255,90,31,0)}}
+.pch{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(90px,14vh,140px);width:min(620px,86vw);z-index:2}
+.ch{position:absolute;left:0;bottom:0;width:100%;visibility:hidden}
+.ch .lcd{color:var(--ac);display:block;margin-bottom:14px}
+.ch h3{font-size:clamp(34px,4.4vw,72px);line-height:1;letter-spacing:-.04em}
+.ch p{margin-top:18px;max-width:440px;color:rgba(255,255,255,.72);font-size:15px;line-height:1.5}
+.prail{position:absolute;left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);bottom:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0;z-index:2}
+.prail li{cursor:pointer;padding-top:10px;position:relative;color:rgba(255,255,255,.45);transition:color .4s}
+.prail li::before,.prail li i{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:rgba(255,255,255,.18);border-radius:2px}
+.prail li i{background:#fff;transform:scaleX(0);transform-origin:left}
+.prail li.on{color:#fff}
+.hots{position:absolute;inset:0;z-index:3;pointer-events:none}
+.hots .hot{pointer-events:auto;visibility:hidden}
+#prod .hot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 0 rgba(255,90,31,.5);animation:pulse 2s infinite;cursor:pointer;border:0;padding:0}
+#prod .hot::after{content:attr(data-l);position:absolute;left:24px;top:50%;transform:translateY(-50%);white-space:nowrap;font:13px var(--lcd);text-transform:uppercase;background:#000;color:#fff;padding:5px 9px;border-radius:4px;opacity:0;transition:opacity .3s,transform .5s var(--ex);pointer-events:none}
+#prod .hot:hover::after,#prod .hot:focus-visible::after,#prod .hot.lab::after{opacity:1;transform:translate(4px,-50%)}
+#prod .cap{text-align:center;padding:16vh 0 18vh}
 #prod h2{font-size:clamp(28px,3vw,48px);line-height:1.05;letter-spacing:-.03em;color:#888}
 #prod h2 b{font-weight:400;color:#000}
 .tabs{display:inline-flex;margin-top:28px;border:1px solid #cfcfcf;border-radius:6px;background:#fff;padding:3px;position:relative}
@@ -127,23 +146,69 @@ header.dk .pill .lcd{color:#333}
 .rv .title{font-size:clamp(30px,4.4vw,68px);letter-spacing:-.035em;line-height:1.02;max-width:15ch}
 .rv .sub{position:absolute;bottom:40px;left:0;right:0;text-align:center;color:#555}
 
-#how{background:var(--gr);color:#000}
-#how .c-steps-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:70px}
-.viz{background:var(--g2);margin:0 0 20px clamp(16px,3vw,40px);position:relative;overflow:hidden}
-.viz canvas{position:absolute;inset:0;width:100%;height:100%}
-.viz .lcd{position:absolute;left:14px;bottom:12px;color:#888}
-.steps{padding:0 clamp(16px,3vw,40px) 24px;display:flex;flex-direction:column;position:relative}
-.snav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.snav button{all:unset;cursor:pointer;border-top:1px solid #c4c4c4;padding-top:8px;font-family:var(--lcd);font-size:12px;text-transform:uppercase;color:#999;position:relative;transition:color .3s}
-.snav button i{position:absolute;top:-1px;left:0;right:0;height:1px;background:#000;transform:scaleX(0);transform-origin:left}
-.snav button.on,.snav button:hover{color:#000}
-.snav button.off{cursor:default;color:#bbb}
-.snav em{font-style:normal;background:var(--ac);color:#000;padding:0 4px;margin-left:6px}
-#hws{position:relative;flex:1}
-.hw{position:absolute;inset:44px 0 0 0;display:flex;flex-direction:column;visibility:hidden}
-.hw.on{visibility:visible}
-.hw .title{font-size:clamp(44px,5.6vw,96px);letter-spacing:-.04em;line-height:1}
-.hw .txt{margin-top:auto;max-width:440px;font-size:14px;line-height:1.5}
+#how{background:#0a0a0a;color:#fff;position:relative;height:420vh}
+.hwst{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;padding:96px 0 28px}
+.hwst::before{content:"";position:absolute;width:70vw;height:70vw;right:-18vw;top:-10vw;border-radius:50%;background:radial-gradient(closest-side,rgba(255,90,31,.22),transparent);filter:blur(20px);pointer-events:none;transition:transform 1.2s var(--ex)}
+.hwst[data-i="1"]::before{transform:translate(-14vw,18vh)}.hwst[data-i="2"]::before{transform:translate(-4vw,34vh)}
+.hwst>.w{width:100%}
+.hwtop{display:flex;justify-content:space-between;align-items:flex-end;color:rgba(255,255,255,.55);position:relative}
+.hwcnt{font-family:var(--lcd);font-size:13px}.hwcnt b{font-weight:400;color:#fff;font-size:clamp(40px,4vw,64px);line-height:.8;margin-right:6px;display:inline-block;vertical-align:bottom}
+.hwg{flex:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,72px);align-items:center;position:relative}
+.hwcopy{position:relative;height:min(52vh,420px)}
+.hwc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;visibility:hidden}
+.hwc .lcd{color:var(--ac)}
+.hwc h3{font-size:clamp(48px,6vw,104px);line-height:.95;letter-spacing:-.05em;margin:14px 0 22px}
+.hwc p{color:rgba(255,255,255,.66);max-width:420px;font-size:15px;line-height:1.55}
+.hwc ul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hwc li{font:12px var(--lcd);text-transform:uppercase;border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:5px 11px;color:rgba(255,255,255,.8)}
+.deck{position:relative;height:min(62vh,560px);perspective:1400px}
+.deckin{position:absolute;inset:0;transform-style:preserve-3d}
+.card{position:absolute;inset:0;border-radius:22px;background:linear-gradient(160deg,#1b1b1b,#101010);border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;display:flex;flex-direction:column;transform-origin:50% 100%}
+.card .bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08);font:12px var(--lcd);text-transform:uppercase;color:rgba(255,255,255,.5)}
+.card .bar i{width:8px;height:8px;border-radius:50%;background:#333}.card .bar i:first-child{background:var(--ac)}
+.card .bar span{margin-left:auto}
+.cb{flex:1;position:relative;padding:22px}
+/* card 1: requirements */
+.doc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;height:100%}
+.docp{position:relative;background:#e9e9e9;border-radius:10px;padding:18px;overflow:hidden}
+.docp b{display:block;height:7px;border-radius:4px;background:#c6c6c6;margin:0 0 11px}
+.docp b.h{height:12px;width:55%;background:#9a9a9a;margin-bottom:18px}
+.docp b.k{background:var(--ac)}
+.scan{position:absolute;left:0;right:0;top:0;height:42px;background:linear-gradient(180deg,transparent,rgba(255,90,31,.35));border-bottom:2px solid var(--ac)}
+.chips{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.chip{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.03)}
+.chip span{display:block;font:11px var(--lcd);text-transform:uppercase;color:rgba(255,255,255,.45)}
+.chip b{font-weight:400;font-size:18px;letter-spacing:-.02em}
+.rq{position:absolute;right:22px;bottom:18px;font:12px var(--lcd);text-transform:uppercase;color:rgba(255,255,255,.5)}.rq b{color:#fff;font-weight:400;font-size:28px;font-family:var(--f);letter-spacing:-.03em;margin-right:6px}
+/* card 2: engine */
+.eng{position:absolute;inset:0 0 86px}
+.eng svg{width:100%;height:100%}
+.eng .ln{stroke:rgba(255,255,255,.16);stroke-width:1}
+.eng .nd rect{fill:#191919;stroke:rgba(255,255,255,.2)}
+.eng .nd text{fill:#fff;font:12px "DotGothic16",monospace;text-transform:uppercase}
+.eng .core rect{fill:var(--ac);stroke:none}.eng .core text{fill:#000;font:500 15px "Host Grotesk",sans-serif}
+.eng .pl{fill:var(--ac)}
+.bud{position:absolute;left:22px;right:22px;bottom:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bud div{font:11px var(--lcd);text-transform:uppercase;color:rgba(255,255,255,.5)}
+.bud b{display:block;color:#fff;font:400 20px var(--f);letter-spacing:-.02em;margin:2px 0 8px}
+.bud s{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.12);text-decoration:none;position:relative;overflow:hidden}
+.bud s u{position:absolute;inset:0;background:#fff;transform-origin:left;text-decoration:none}
+/* card 3: dossier */
+.dos{position:absolute;inset:0;display:grid;place-items:center}
+.pg{position:absolute;width:36%;aspect-ratio:3/4;background:#efefef;border-radius:10px;padding:16px;color:#000;box-shadow:0 20px 40px -10px rgba(0,0,0,.6);transform-origin:50% 120%}
+.pg .lcd{font-size:11px;color:#777}
+.pg h4{margin:6px 0 14px;font:500 17px/1.1 var(--f);letter-spacing:-.02em}
+.pg b{display:block;height:6px;border-radius:3px;background:#d0d0d0;margin-bottom:8px}
+.pg .gr{display:flex;align-items:flex-end;gap:5px;height:60px;margin-top:14px}.pg .gr i{flex:1;background:#111;border-radius:2px}
+.pg .gr i:nth-child(3){background:var(--ac)}
+.stamp{position:absolute;right:9%;top:12%;width:96px;height:96px;border-radius:50%;background:var(--ac);color:#000;display:grid;place-items:center;text-align:center;font:12px/1.15 var(--lcd);text-transform:uppercase;z-index:5;box-shadow:0 10px 30px rgba(255,90,31,.4)}
+.hwrail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+.hwrail button{all:unset;cursor:pointer;padding-top:12px;position:relative;font:12px var(--lcd);text-transform:uppercase;color:rgba(255,255,255,.4);transition:color .3s}
+.hwrail button::before,.hwrail button i{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:2px;background:rgba(255,255,255,.14)}
+.hwrail button i{background:var(--ac);transform:scaleX(0);transform-origin:left}
+.hwrail button.on,.hwrail button:hover{color:#fff}
+.hwrail button.off{cursor:default;color:rgba(255,255,255,.25)}
+.hwrail em{font-style:normal;background:var(--ac);color:#000;padding:0 5px;margin-left:6px;border-radius:3px}
 
 #team{background:var(--gr);color:#000;padding:140px 0 80px}
 #team .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-bottom:56px}
@@ -211,7 +276,8 @@ footer{background:#000;overflow:hidden}
  .hc{grid-template-columns:1fr}.hc .brand{display:none}
  .c-gallery-item{width:38vw}
  #about .aboutstep{left:clamp(16px,3vw,40px);width:auto}
- #how .c-steps-inner{grid-template-columns:1fr;grid-template-rows:34svh 1fr}.viz{margin:0 16px 12px}
+ .hwg{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:16px}.hwcopy{height:200px}.hwc h3{font-size:44px;margin:8px 0 10px}.hwc ul{display:none}.deck{height:42svh}.doc{grid-template-columns:1fr}.chips{display:none}.pg{width:56%}
+ .pch{bottom:96px}.prail li{font-size:10px}
  .tg{grid-template-columns:repeat(2,minmax(0,1fr))}
  #team .top{grid-template-columns:1fr}#team .top p{justify-self:start}
  #part .c-steps-inner{grid-template-columns:1fr;grid-template-rows:1fr auto}.pinfo{min-height:0;padding:0 0 40px 16px}
@@ -269,10 +335,23 @@ footer{background:#000;overflow:hidden}
 </section>
 
 <section id="prod" data-s="Platform" data-dk>
- <div class="img"><img id="pimg" src="assets/sat-grey.jpg" alt="A compact earth observation satellite on a grey studio background">
-  <button class="hot" style="left:37%;top:44%" data-l="Payload camera" aria-label="Payload camera"></button>
-  <button class="hot" style="left:57%;top:38%" data-l="Solar array · 420 W" aria-label="Solar array"></button>
-  <button class="hot" style="left:47%;top:60%" data-l="Reaction wheels × 4" aria-label="Reaction wheels"></button>
+ <div class="ps" id="ps">
+  <div class="pst" id="pst">
+   <div class="pfr" id="pfr"><canvas id="pcv" aria-label="Product film: the camera pushes into the payload camera, then pulls back to the whole satellite as you scroll"></canvas></div>
+   <div class="hots" id="hots">
+    <button class="hot" data-x=".25" data-y=".33" data-l="Payload camera · 12 MP" aria-label="Payload camera"></button>
+    <button class="hot" data-x=".7" data-y=".38" data-l="Solar array · 420 W" aria-label="Solar array"></button>
+    <button class="hot" data-x=".43" data-y=".5" data-l="Reaction wheels × 4" aria-label="Reaction wheels"></button>
+   </div>
+   <div class="phud lcd"><span class="rec"><i></i><span id="ptc">T+00:00.0</span></span><span id="pfn">Frame 0001 / 160</span></div>
+   <div class="pch" id="pch">
+    <div class="ch"><span class="lcd">01 · Spacecraft</span><h3>One spacecraft. Ten thousand decisions.</h3><p>Every bracket, panel and cable on a 180 kg observer is a choice that touches mass, power and cost.</p></div>
+    <div class="ch"><span class="lcd">02 · Payload</span><h3>Zoom into a single instrument.</h3><p>A 12 MP payload camera, its harness and its thermal blanket, each one a live parameter in the model.</p></div>
+    <div class="ch"><span class="lcd">03 · System</span><h3>Change it, and the whole design follows.</h3><p>Structure, power and attitude control are re-sized together, so one change never quietly breaks another.</p></div>
+    <div class="ch"><span class="lcd">04 · Ready</span><h3>Ready for review in weeks, not quarters.</h3><p>Tap a hotspot to see what the engine decided, and why.</p></div>
+   </div>
+   <ol class="prail lcd" id="prail"><li><i></i>Spacecraft</li><li><i></i>Payload</li><li><i></i>System</li><li><i></i>Ready</li></ol>
+  </div>
  </div>
  <div class="cap w">
   <h2 class="rl">Missions take<br><b>many orbits</b></h2>
@@ -293,10 +372,32 @@ footer{background:#000;overflow:hidden}
  </div>
 </section>
 
-<section class="c-steps" id="how" data-s="Solution" data-dk>
- <div class="c-steps-inner">
-  <div class="viz"><canvas id="cv"></canvas><span class="lcd" id="vzl">Inputs</span></div>
-  <div class="steps"><div class="snav" id="snav"></div><div id="hws"></div></div>
+<section id="how" data-s="Solution">
+ <div class="hwst" id="hwst" data-i="0">
+  <div class="hwtop w"><span class="lcd">How it works</span><span class="hwcnt"><b id="hwn">01</b>/ 03</span></div>
+  <div class="hwg w">
+   <div class="hwcopy" id="hwcopy">
+    <div class="hwc"><span class="lcd">Step 01 · Input</span><h3>Requirements</h3><p>Engineers drop in the mission brief: payload specs, orbit, launch envelope and standards, often hundreds of pages. Halcyon reads it and structures it into one clean, traceable set of requirements.</p><ul><li>PDF</li><li>ReqIF</li><li>Excel</li><li>ECSS</li></ul></div>
+    <div class="hwc"><span class="lcd">Step 02 · Engine</span><h3>Core engine</h3><p>The engine sizes every subsystem at once: power, thermal, attitude control, comms and propulsion. Each change ripples through the mass, power and link budgets in seconds.</p><ul><li>Power</li><li>Thermal</li><li>ADCS</li><li>Comms</li><li>Propulsion</li></ul></div>
+    <div class="hwc"><span class="lcd">Step 03 · Output</span><h3>Dossier</h3><p>A complete, reviewable design dossier comes out the other end: budgets, trade studies, compliance matrix and drawings, ready for the bid.</p><ul><li>Budgets</li><li>Trade studies</li><li>Compliance</li><li>CAD</li></ul></div>
+   </div>
+   <div class="deck" id="deck"><div class="deckin" id="deckin">
+    <div class="card"><div class="bar"><i></i><i></i><i></i><span>mission_brief_v4.pdf</span></div>
+     <div class="cb"><div class="doc"><div class="docp"><b class="h"></b><b style="width:92%"></b><b style="width:80%" class="k"></b><b style="width:88%"></b><b style="width:64%"></b><b style="width:90%" class="k"></b><b style="width:72%"></b><b style="width:84%"></b><b style="width:58%" class="k"></b><b style="width:86%"></b><b style="width:70%"></b><b style="width:90%"></b><div class="scan"></div></div>
+      <div class="chips"><div class="chip"><span>Payload</span><b>42 kg · 12 MP</b></div><div class="chip"><span>Orbit</span><b>SSO 550 km</b></div><div class="chip"><span>Lifetime</span><b>5 years</b></div><div class="chip"><span>Standard</span><b>ECSS-E-ST-10C</b></div></div></div>
+      <div class="rq"><b id="rqn">0</b>requirements traced</div></div></div>
+    <div class="card"><div class="bar"><i></i><i></i><i></i><span>Solver · live</span></div>
+     <div class="cb"><div class="eng"><svg viewBox="0 0 600 340" id="engsvg" aria-hidden="true"></svg></div>
+      <div class="bud"><div>Mass<b>148 / 180 kg</b><s><u style="transform:scaleX(.82)"></u></s></div><div>Power<b>268 / 420 W</b><s><u style="transform:scaleX(.64)"></u></s></div><div>Link margin<b>+3.2 dB</b><s><u style="transform:scaleX(.5)"></u></s></div></div></div></div>
+    <div class="card"><div class="bar"><i></i><i></i><i></i><span>Dossier · 214 pages</span></div>
+     <div class="cb"><div class="dos">
+      <div class="pg"><span class="lcd">A-01</span><h4>Mass budget</h4><b></b><b style="width:70%"></b><div class="gr"><i style="height:40%"></i><i style="height:70%"></i><i style="height:90%"></i><i style="height:55%"></i><i style="height:35%"></i></div></div>
+      <div class="pg"><span class="lcd">B-07</span><h4>Trade study: propulsion</h4><b></b><b style="width:80%"></b><b style="width:60%"></b><b></b><b style="width:75%"></b></div>
+      <div class="pg"><span class="lcd">C-02</span><h4>Compliance matrix</h4><b></b><b style="width:85%"></b><b></b><b style="width:66%"></b><b style="width:90%"></b></div>
+      <div class="stamp">Bid<br>ready</div></div></div></div>
+   </div></div>
+  </div>
+  <div class="hwrail w" id="hwrail"><button><i></i>Requirements</button><button><i></i>Core engine</button><button><i></i>Dossier</button><button class="off" aria-disabled="true">Cost model<em>Soon</em><i></i></button></div>
  </div>
 </section>
 
@@ -488,10 +589,40 @@ Steps($('#ind'),{build:(kind,s)=>{if(kind!=='reveal')return null;
  extra:(i,q)=>{const on=i===1&&q>=.85;if(on!==subPlayed){subPlayed=on;on?subTL.restart():subTL.pause(0)}const d=i===1&&q>=.2;if(d!==dkInd){dkInd=d;applyDk()}}});
 
 /* product */
-gsap.fromTo('#pimg',{scale:.7,y:80,rotation:-4},{scale:1,y:0,rotation:0,ease:'none',scrollTrigger:{trigger:'#prod',start:'top bottom',end:'top top',scrub:true}});
-gsap.from('#prod .hot',{scale:0,stagger:.12,duration:1,ease:'back.out(3)',scrollTrigger:{trigger:'#prod .img',start:'center center',once:true}});
-const pimg=$('#pimg'),px=gsap.quickTo(pimg,'xPercent',{duration:1,ease:'power3'}),py=gsap.quickTo(pimg,'yPercent',{duration:1,ease:'power3'});
-$('#prod .img').addEventListener('mousemove',e=>{px((e.clientX/innerWidth-.5)*-3);py((e.clientY/innerHeight-.5)*-3)});
+/* product film: scroll-scrubbed frame sequence (approach of the reference's c-skid) */
+(()=>{const N=160,src=i=>`assets/prod/${String(i).padStart(4,'0')}.webp`,imgs=new Array(N+1),ok=new Uint8Array(N+1);
+ const cv=$('#pcv'),cx=cv.getContext('2d'),pst=$('#pst'),hots=$$('#hots .hot'),chs=$$('#pch .ch'),rail=$$('#prail li'),bars=rail.map(l=>$('i',l));
+ let cur=1,want=1,ci=-1,hotOn=false;
+ // load order: binary subdivision so the whole film is roughly scrubbable early
+ const order=[1,N],seen=new Set(order);let q=[[1,N]];while(q.length){const n=[];for(const[a,b]of q){if(b-a<2)continue;const m=(a+b)>>1;if(!seen.has(m)){seen.add(m);order.push(m)}n.push([a,m],[m,b])}q=n}
+ let oi=0,act=0;const pump=()=>{while(act<5&&oi<order.length){const i=order[oi++],im=new Image();act++;im.decoding='async';im.onload=()=>{ok[i]=1;act--;if(Math.abs(i-want)<3)draw(want);pump()};im.onerror=()=>{act--;pump()};im.src=src(i);imgs[i]=im}};
+ ScrollTrigger.create({trigger:'#prod',start:'top bottom+=100%',once:true,onEnter:pump});
+ const near=i=>{if(ok[i])return i;for(let d=1;d<N;d++){if(i-d>=1&&ok[i-d])return i-d;if(i+d<=N&&ok[i+d])return i+d}return 0};
+ let W=0,H=0;const size=()=>{const r=cv.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dp);cv.height=Math.round(H*dp);cx.setTransform(dp,0,0,dp,0,0);draw(want,true);placeHots()};
+ function fit(){const ar=16/9;let w=W,h=W/ar;if(h<H){h=H;w=H*ar}return{w,h,x:(W-w)/2,y:(H-h)/2}}
+ function draw(i,force){want=i;const k=near(i);if(!k||(k===cur&&!force&&ok[cur]&&cur===i))return;cur=k;const f=fit();cx.drawImage(imgs[k],f.x,f.y,f.w,f.h)}
+ function placeHots(){const r=cv.getBoundingClientRect(),pr=pst.getBoundingClientRect(),f=fit();hots.forEach(h=>{h.style.left=(r.left-pr.left+f.x+f.w*+h.dataset.x)+'px';h.style.top=(r.top-pr.top+f.y+f.h*+h.dataset.y)+'px'})}
+ addEventListener('resize',size);size();
+ // chapter copy
+ const ctl=chs.map(c=>{const t=gsap.timeline({paused:true}),h=SplitText.create($('h3',c),{type:'lines,words',mask:'lines',linesClass:'sl'}),p=SplitText.create($('p',c),{type:'lines',mask:'lines',linesClass:'sl'});
+  t.set(c,{visibility:'visible'}).from($('.lcd',c),{autoAlpha:0,x:-12,duration:.6,ease:'power3.out'},0).from(h.words,{yPercent:110,rotate:4,duration:1.1,ease:'expo.out',stagger:.035},0).from(p.lines,{yPercent:110,duration:1,ease:'expo.out',stagger:.07},.15);return t});
+ function setCh(i){if(i===ci)return;const prev=ci;ci=i;rail.forEach((l,j)=>l.classList.toggle('on',j===i));
+  if(prev>-1){const c=chs[prev];ctl[prev].pause();gsap.to(c,{autoAlpha:0,y:-24,duration:.4,ease:'power2.in',onComplete:()=>{gsap.set(c,{y:0,autoAlpha:1,visibility:'hidden'});ctl[prev].pause(0)}})}
+  gsap.delayedCall(prev>-1?.25:0,()=>ci===i&&ctl[i].restart())}
+ const tc=$('#ptc'),fn=$('#pfn'),ease=gsap.parseEase('power2.inOut');
+ const st=ScrollTrigger.create({trigger:'#ps',start:'top top',end:'bottom bottom',onUpdate:s=>{const p=s.progress,e=ease(p),f=1+Math.round(e*(N-1));draw(f);
+   tc.textContent='T+00:'+(e*13.5).toFixed(1).padStart(4,'0');fn.textContent=`Frame ${String(f).padStart(4,'0')} / ${N}`;
+   const x=Math.min(3.999,p*4/.97),i=Math.floor(x);bars.forEach((b,j)=>gsap.set(b,{scaleX:j<i?1:j===i?x-i:0}));setCh(i);
+   const on=p>=.9;pst.classList.toggle('end',on);if(on!==hotOn){hotOn=on;placeHots();on?gsap.fromTo(hots,{autoAlpha:0,scale:.6,yPercent:20},{autoAlpha:1,scale:1,yPercent:0,duration:1,ease:'expo.out',stagger:.1,overwrite:true,onComplete:()=>{hots[0].classList.add('lab')}}):(hots.forEach(h=>h.classList.remove('lab')),gsap.to(hots,{autoAlpha:0,scale:.6,duration:.3,overwrite:true}))}}});
+ setCh(0);
+ rail.forEach((l,j)=>l.addEventListener('click',()=>goTo(st.start+(j+.05)/4*.97*(st.end-st.start))));
+ // entry: frame opens from a rounded inset window; slight push while pinned
+ gsap.fromTo('#pfr',{clipPath:'inset(9% 7% 9% 7% round 28px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'#ps',start:'top bottom',end:'top top',scrub:true}});
+ gsap.fromTo('#pcv',{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:'#ps',start:'top bottom',end:'top top',scrub:true}});
+ const mx=gsap.quickTo('#pcv','x',{duration:1.2,ease:'power3'}),my=gsap.quickTo('#pcv','y',{duration:1.2,ease:'power3'});
+ pst.addEventListener('mousemove',e=>{mx((e.clientX/innerWidth-.5)*-18);my((e.clientY/innerHeight-.5)*-12)});
+ hots.forEach(h=>h.addEventListener('mouseenter',()=>hots.forEach(o=>o!==h&&o.classList.remove('lab'))));
+})();
 const orbits=[
  {k:'LEO',v:[['Altitude','550 km'],['Mass budget','180 kg'],['Design time','6 wks'],['Power','420 W']]},
  {k:'GEO',v:[['Altitude','35 786 km'],['Mass budget','3 400 kg'],['Design time','14 wks'],['Power','12 kW']]},
@@ -509,40 +640,50 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(t
 tabs.addEventListener('keydown',e=>{const i=tbs.findIndex(b=>b.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:3))%4;show(n);tbs[n].focus()}});
 document.fonts.ready.then(()=>show(0,true));
 
-/* how it works (port of howitworks slider) */
-const steps=[
- ['Requirements','Inputs','Engineers drop in the mission brief: payload specs, orbit, launch envelope and standards, often hundreds of pages. Halcyon reads and structures it into one clean, traceable set of requirements.'],
- ['Core engine','Engine','The engine sizes every subsystem at once: power, thermal, attitude control, comms and propulsion. Each change ripples through the mass, power and link budgets in seconds.'],
- ['Dossier','Output','A complete, reviewable design dossier comes out the other end: budgets, trade studies, compliance matrix and drawings ready for the bid.'],
- ['Cost model','Soon','Parametric cost and schedule estimates linked to the same model, so price and design never drift apart.']];
-const live=steps.slice(0,3);
-$('#snav').innerHTML=steps.map((s,i)=>`<button class="${i===3?'off':''}" ${i===3?'aria-disabled="true"':''}>${s[0]}${i===3?'<em>Soon</em>':''}<i></i></button>`).join('');
-$('#hws').innerHTML=live.map(s=>`<div class="hw"><h3 class="title">${s[0]}</h3><p class="txt">${s[2]}</p></div>`).join('');
-const navs=$$('#snav button'),hws=$$('.hw'),nbars=navs.map(n=>$('i',n));
-const htl=hws.map(h=>{const t=gsap.timeline({paused:true}),c=SplitText.create($('.title',h),{type:'chars'}),w=SplitText.create($('.txt',h),{type:'words',mask:'words'});
- t.from(c.chars,{x:20,yPercent:40,opacity:0,duration:1.2,stagger:.015},0).from(w.words,{yPercent:110,duration:1.2,stagger:.01},.15);return t});
-const how=$('#how');how.style.height=live.length*100+'vh';
-let hi=-1,stepP=0;
-function setH(i){if(i===hi)return;hi>-1&&htl[hi].pause(0);hi=i;navs.forEach((n,j)=>n.classList.toggle('on',j===i));hws.forEach((h,j)=>h.classList.toggle('on',j===i));htl[i].restart();gsap.to('#vzl',{duration:.6,ease:'none',overwrite:true,scrambleText:{text:live[i][1],chars:'upperCase',speed:.5}})}
-const hST=ScrollTrigger.create({trigger:how,start:'top top',end:'bottom bottom',invalidateOnRefresh:true,onUpdate:s=>{stepP=s.progress;const x=gsap.utils.clamp(0,.9999,s.progress)*live.length,i=Math.floor(x),r=x-i;nbars.slice(0,3).forEach((b,j)=>gsap.set(b,{scaleX:j<i?1:j===i?r:0}));setH(i)}});
-setH(0);
-navs.slice(0,3).forEach((n,i)=>n.addEventListener('click',()=>goTo(hST.start+(i+.02)/live.length*(hST.end-hST.start))));
-
-const cv=$('#cv'),ctx=cv.getContext('2d');let mx=.5,my=.5,vizOn=false;
-cv.parentElement.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height});
-ScrollTrigger.create({trigger:how,start:'top bottom',end:'bottom top',onToggle:s=>{const was=vizOn;vizOn=s.isActive;vizOn&&!was&&requestAnimationFrame(draw)}});
-function draw(t){if(!vizOn)return;const w=cv.clientWidth,h=cv.clientHeight,dp=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp)}
- ctx.setTransform(dp,0,0,dp,0,0);ctx.clearRect(0,0,w,h);
- const st=Math.min(2,Math.floor(stepP*3)),c={x:w/2+(mx-.5)*30,y:h/2+(my-.5)*30};
- [[.08,.12],[.92,.12],[.08,.88],[.92,.88]].forEach(([u,v])=>{const sx=u*w,sy=v*h;ctx.fillStyle='#b9b9b9';
-  for(let j=0;j<8;j++){const q=((j/8)+t/5000*(1+st))%1;ctx.globalAlpha=Math.sin(q*Math.PI);ctx.beginPath();ctx.arc(sx+(c.x-sx)*q,sy+(c.y-sy)*q,2.4,0,7);ctx.fill()}
-  ctx.globalAlpha=1;ctx.fillStyle=AC;ctx.beginPath();ctx.arc(sx,sy,7,0,7);ctx.fill()});
- const s=Math.min(w,h)*(.16+st*.035);
- ctx.fillStyle=st>=1?'#000':'#cfcfcf';ctx.save();ctx.translate(c.x,c.y);ctx.rotate(st>=1?t/4000:0);ctx.fillRect(-s/2,-s/2,s,s);ctx.restore();
- ctx.strokeStyle=st>=1?AC:'#999';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(c.x-8,c.y);ctx.lineTo(c.x+8,c.y);ctx.moveTo(c.x,c.y-8);ctx.lineTo(c.x,c.y+8);ctx.stroke();
- if(st>=1){ctx.strokeStyle='rgba(0,0,0,.22)';for(let r=1;r<=3;r++){ctx.beginPath();ctx.arc(c.x,c.y,s*(.7+r*.35)+((t/30)%20),0,7);ctx.stroke()}}
- if(st>=2){ctx.fillStyle='#000';for(let r=0;r<5;r++)ctx.fillRect(w*.64,h*.2+r*14,w*.24*(.55+.45*Math.sin(r+t/700)),6)}
- if(!RM)requestAnimationFrame(draw)}
+/* how it works: 3D card deck story */
+(()=>{const how=$('#how'),hst=$('#hwst'),cards=$$('#deckin .card'),copies=$$('#hwcopy .hwc'),btns=$$('#hwrail button'),bars=btns.map(b=>$('i',b)),num=$('#hwn'),L=3;
+ // engine graph
+ const svg=$('#engsvg'),C=[300,170],nodes=[['Power',90,60],['Thermal',510,60],['ADCS',70,250],['Comms',530,250],['Prop',300,300]];
+ svg.innerHTML=nodes.map(([,x,y])=>`<line class="ln" x1="${C[0]}" y1="${C[1]}" x2="${x}" y2="${y}"/>`).join('')+nodes.map(([,x,y],k)=>`<circle class="pl" r="3.5" cx="${C[0]}" cy="${C[1]}" data-k="${k}"/>`).join('')+
+  nodes.map(([n,x,y])=>`<g class="nd" transform="translate(${x} ${y})"><rect x="-46" y="-17" width="92" height="34" rx="17"/><text text-anchor="middle" dy="4">${n}</text></g>`).join('')+
+  `<g class="core" transform="translate(${C[0]} ${C[1]})"><rect x="-62" y="-26" width="124" height="52" rx="26"/><text text-anchor="middle" dy="5">Mission model</text></g>`;
+ const pls=$$('.pl',svg);
+ // per-card loops
+ const loops=[
+  ()=>{const t=gsap.timeline();const sc=$('.scan',cards[0]),dp=$('.docp',cards[0]);t.fromTo(sc,{y:-42},{y:()=>dp.clientHeight,duration:2.4,ease:'none',repeat:-1},0)
+    .from($$('.chip',cards[0]),{autoAlpha:0,x:24,duration:.8,ease:'expo.out',stagger:.18},.2).from($$('.docp b.k',cards[0]),{background:'#c6c6c6',duration:.4,stagger:.5},.4);
+    const o={v:0};t.to(o,{v:1248,duration:2.2,ease:'expo.out',onUpdate:()=>$('#rqn').textContent=Math.round(o.v).toLocaleString('en')},0);return t},
+  ()=>{const t=gsap.timeline();t.from($$('.nd',svg),{scale:0,transformOrigin:'50% 50%',duration:.8,ease:'back.out(2)',stagger:.08},0).from($$('.ln',svg),{attr:{x2:C[0],y2:C[1]},duration:.8,ease:'expo.out',stagger:.08},.1)
+    .from($$('.bud u',cards[1]),{scaleX:0,duration:1.4,ease:'expo.out',stagger:.12},.3);
+    pls.forEach((p,k)=>{const[,x,y]=nodes[k];t.fromTo(p,{attr:{cx:C[0],cy:C[1]},opacity:1},{attr:{cx:x,cy:y},opacity:.2,duration:1.3,ease:'power1.inOut',repeat:-1,repeatDelay:.4,yoyo:true},.6+k*.22)});return t},
+  ()=>{const pg=$$('.pg',cards[2]),t=gsap.timeline();t.fromTo(pg,{rotate:0,x:0,y:40,autoAlpha:0},{autoAlpha:1,y:0,rotate:k=>[-12,0,12][k],x:k=>[-120,0,120][k],duration:1.2,ease:'expo.out',stagger:.1},0)
+    .from($('.stamp',cards[2]),{scale:0,rotate:-90,duration:.9,ease:'back.out(2.2)'},.7);return t}];
+ let lt=null;
+ // copy reveal
+ const ctl=copies.map(c=>{const t=gsap.timeline({paused:true}),h=SplitText.create($('h3',c),{type:'chars',mask:'chars'}),p=SplitText.create($('p',c),{type:'lines',mask:'lines',linesClass:'sl'});
+  t.set(c,{visibility:'visible'}).from($('.lcd',c),{autoAlpha:0,duration:.5},0).from(h.chars,{yPercent:120,duration:1,ease:'expo.out',stagger:.025},0).from(p.lines,{yPercent:110,duration:1,ease:'expo.out',stagger:.08},.2).from($$('li',c),{autoAlpha:0,y:10,duration:.6,ease:'power3.out',stagger:.05},.4);return t});
+ let hi=-1;
+ function setH(i){if(i===hi)return;const prev=hi;hi=i;hst.dataset.i=i;btns.forEach((b,j)=>b.classList.toggle('on',j===i));
+  gsap.to(num,{duration:.5,ease:'none',overwrite:true,scrambleText:{text:String(i+1).padStart(2,'0'),chars:'0123456789',speed:.6}});
+  if(prev>-1){const c=copies[prev],t=ctl[prev];t.pause();gsap.to(c,{autoAlpha:0,x:-30,duration:.35,ease:'power2.in',onComplete:()=>{gsap.set(c,{x:0,autoAlpha:1,visibility:'hidden'});t.pause(0)}})}
+  gsap.delayedCall(prev>-1?.2:0,()=>hi===i&&ctl[i].restart());
+  lt&&lt.kill();lt=loops[i]()}
+ // deck scrub: next card rises from below, previous ones recede in depth
+ gsap.set(cards,{yPercent:k=>k?115:0,rotateX:k=>k?-24:0,transformPerspective:1400});
+ const dt=gsap.timeline({paused:true});
+ for(let k=1;k<L;k++){dt.to(cards[k],{yPercent:0,rotateX:0,duration:1,ease:'power2.inOut'},k-1);
+  for(let m=0;m<k;m++){const d=k-m;dt.to(cards[m],{scale:1-d*.08,yPercent:-d*9,rotateX:d*6,opacity:d>1?0:.4,filter:`blur(${d*2}px)`,duration:1,ease:'power2.inOut'},k-1)}}
+ const st=ScrollTrigger.create({trigger:how,start:'top top',end:'bottom bottom',onUpdate:s=>{const p=s.progress,x=Math.min(L-.0001,p*L),i=Math.floor(x);
+   bars.slice(0,L).forEach((b,j)=>gsap.set(b,{scaleX:j<i?1:j===i?x-i:0}));
+   const dq=gsap.utils.clamp(0,L-1,(x-.55)*1.0);gsap.to(dt,{time:Math.max(0,Math.min(L-1,Math.round(dq*100)/100)),duration:.6,ease:'power2.out',overwrite:true});setH(i)}});
+ ScrollTrigger.create({trigger:how,start:'top 60%',once:true,onEnter:()=>hi===0&&(lt&&lt.kill(),lt=loops[0](),ctl[0].restart())});
+ setH(0);
+ btns.slice(0,L).forEach((b,i)=>b.addEventListener('click',()=>goTo(st.start+(i+.6)/L*(st.end-st.start))));
+ // tilt
+ const ry=gsap.quickTo('#deckin','rotationY',{duration:1,ease:'power3'}),rx=gsap.quickTo('#deckin','rotationX',{duration:1,ease:'power3'});
+ hst.addEventListener('mousemove',e=>{ry((e.clientX/innerWidth-.5)*10);rx((e.clientY/innerHeight-.5)*-8)});
+ hst.addEventListener('mouseleave',()=>{ry(0);rx(0)});
+})();
 
 /* team */
 const team=[['A. Morel','Co-founder & CEO'],['J. Okafor','Co-founder & CTO'],['L. Brandt','Head of systems'],['R. Sato','Software lead'],['M. Ferrand','Mission design'],['K. Ivanova','Business development']];
