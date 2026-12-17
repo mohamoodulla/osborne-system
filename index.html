@@ -276,7 +276,7 @@ footer{background:#000;overflow:hidden}
  .hc{grid-template-columns:1fr}.hc .brand{display:none}
  .c-gallery-item{width:38vw}
  #about .aboutstep{left:clamp(16px,3vw,40px);width:auto}
- .hwg{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:16px}.hwcopy{height:200px}.hwc h3{font-size:44px;margin:8px 0 10px}.hwc ul{display:none}.deck{height:42svh}.doc{grid-template-columns:1fr}.chips{display:none}.pg{width:56%}
+ .hwg{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:16px}.hwcopy{height:200px}.hwc h3{font-size:44px;margin:8px 0 10px}.hwc ul{display:none}.deck{height:42svh}.doc{grid-template-columns:1fr}.chips{display:none}.pg{width:46%}.bud b{font-size:15px}.bud{gap:10px}
  .pch{bottom:96px}.prail li{font-size:10px}
  .tg{grid-template-columns:repeat(2,minmax(0,1fr))}
  #team .top{grid-template-columns:1fr}#team .top p{justify-self:start}
@@ -592,7 +592,7 @@ Steps($('#ind'),{build:(kind,s)=>{if(kind!=='reveal')return null;
 /* product film: scroll-scrubbed frame sequence (approach of the reference's c-skid) */
 (()=>{const N=160,src=i=>`assets/prod/${String(i).padStart(4,'0')}.webp`,imgs=new Array(N+1),ok=new Uint8Array(N+1);
  const cv=$('#pcv'),cx=cv.getContext('2d'),pst=$('#pst'),hots=$$('#hots .hot'),chs=$$('#pch .ch'),rail=$$('#prail li'),bars=rail.map(l=>$('i',l));
- let cur=1,want=1,ci=-1,hotOn=false;
+ let cur=0,want=1,ci=-1,hotOn=false;
  // load order: binary subdivision so the whole film is roughly scrubbable early
  const order=[1,N],seen=new Set(order);let q=[[1,N]];while(q.length){const n=[];for(const[a,b]of q){if(b-a<2)continue;const m=(a+b)>>1;if(!seen.has(m)){seen.add(m);order.push(m)}n.push([a,m],[m,b])}q=n}
  let oi=0,act=0;const pump=()=>{while(act<5&&oi<order.length){const i=order[oi++],im=new Image();act++;im.decoding='async';im.onload=()=>{ok[i]=1;act--;if(Math.abs(i-want)<3)draw(want);pump()};im.onerror=()=>{act--;pump()};im.src=src(i);imgs[i]=im}};
@@ -656,7 +656,7 @@ document.fonts.ready.then(()=>show(0,true));
   ()=>{const t=gsap.timeline();t.from($$('.nd',svg),{scale:0,transformOrigin:'50% 50%',duration:.8,ease:'back.out(2)',stagger:.08},0).from($$('.ln',svg),{attr:{x2:C[0],y2:C[1]},duration:.8,ease:'expo.out',stagger:.08},.1)
     .from($$('.bud u',cards[1]),{scaleX:0,duration:1.4,ease:'expo.out',stagger:.12},.3);
     pls.forEach((p,k)=>{const[,x,y]=nodes[k];t.fromTo(p,{attr:{cx:C[0],cy:C[1]},opacity:1},{attr:{cx:x,cy:y},opacity:.2,duration:1.3,ease:'power1.inOut',repeat:-1,repeatDelay:.4,yoyo:true},.6+k*.22)});return t},
-  ()=>{const pg=$$('.pg',cards[2]),t=gsap.timeline();t.fromTo(pg,{rotate:0,x:0,y:40,autoAlpha:0},{autoAlpha:1,y:0,rotate:k=>[-12,0,12][k],x:k=>[-120,0,120][k],duration:1.2,ease:'expo.out',stagger:.1},0)
+  ()=>{const pg=$$('.pg',cards[2]),t=gsap.timeline();t.fromTo(pg,{rotate:0,x:0,y:40,autoAlpha:0},{autoAlpha:1,y:0,rotate:k=>[-12,0,12][k],x:k=>[-1,0,1][k]*Math.min(120,innerWidth*.13),duration:1.2,ease:'expo.out',stagger:.1},0)
     .from($('.stamp',cards[2]),{scale:0,rotate:-90,duration:.9,ease:'back.out(2.2)'},.7);return t}];
  let lt=null;
  // copy reveal
